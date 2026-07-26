@@ -1,1 +1,0 @@
-scripts/distribute.sh
