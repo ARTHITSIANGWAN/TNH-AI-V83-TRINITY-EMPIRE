@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThitNueaHub Admin - 11 Generals Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #0f172a; color: #e2e8f0; font-family: monospace; }
+        .node-card { background: #1e293b; border: 1px solid #334155; }
+        .status-online { color: #22c55e; }
+        .status-offline { color: #ef4444; }
+    </style>
+</head>
+<body class="p-6">
+    <!-- Header -->
+    <header class="flex justify-between items-center pb-6 border-b border-slate-700 mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-orange-500">🏰 THITNUEAHUB ADMIN (v83 -> v84.9.2)</h1>
+            <p class="text-xs text-slate-400">Asymmetric Traffic Routing & 11 Generals AI Dispatcher</p>
+        </div>
+        <div class="text-right">
+            <span id="engine-status" class="px-3 py-1 bg-green-900 text-green-300 rounded text-xs">Engine Port: 2026</span>
+        </div>
+    </header>
+
+    <!-- System Architecture Map (Inbound vs Outbound) -->
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold mb-3 text-cyan-400">🌐 Network Topology (ทางเข้า ≠ ทางออก)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="node-card p-4 rounded-lg">
+                <span class="text-xs text-slate-400">INBOUND TRAFFIC</span>
+                <h3 class="text-md font-bold text-green-400">Cloudflare Workers Edge</h3>
+                <p class="text-xs text-slate-300 mt-2">Relay URL: <code class="text-orange-300">tnh-files.9thera.workers.dev</code></p>
+                <div class="mt-2 text-xs bg-slate-800 p-2 rounded">Port: 443 (HTTPS)</div>
+            </div>
+            <div class="node-card p-4 rounded-lg border-orange-500">
+                <span class="text-xs text-slate-400">CENTRAL DISPATCHER</span>
+                <h3 class="text-md font-bold text-orange-400">Local Orchestrator Engine</h3>
+                <p class="text-xs text-slate-300 mt-2">Queue Buffer: <span id="queue-len">0</span> / 128</p>
+                <div class="mt-2 text-xs bg-slate-800 p-2 rounded">Port: 2026 (Isolated)</div>
+            </div>
+            <div class="node-card p-4 rounded-lg">
+                <span class="text-xs text-slate-400">OUTBOUND TRAFFIC</span>
+                <h3 class="text-md font-bold text-blue-400">5 Target Project Nodes</h3>
+                <p class="text-xs text-slate-300 mt-2">Isolated Gateway Ports</p>
+                <div class="mt-2 text-xs bg-slate-800 p-2 rounded">Ports: 9001 - 9005</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11 Generals AI Worker Status -->
+    <section class="mb-8">
+        <h2 class="text-lg font-semibold mb-3 text-amber-400">⚔️ 11 ขุนพล AI (Worker Dispatcher)</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3" id="generals-grid">
+            <!-- JavaScript will render 11 General cards here -->
+        </div>
+    </section>
+
+    <!-- Event Trigger Calendar & Logs -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="node-card p-4 rounded-lg">
+            <h2 class="text-md font-semibold mb-3 text-purple-400">📅 Event Trigger Calendar Timeline</h2>
+            <div class="space-y-2 text-xs">
+                <div class="p-2 bg-slate-800 rounded border-l-2 border-purple-500">
+                    <span class="text-slate-400">[08:00 AM]</span> <strong>Scheduled Sync:</strong> 5 Projects DNA Alignment
+                </div>
+                <div class="p-2 bg-slate-800 rounded border-l-2 border-green-500">
+                    <span class="text-slate-400">[12:00 PM]</span> <strong>5S Memory Cleanup:</strong> Zero Garbage Collection Cycle
+                </div>
+                <div class="p-2 bg-slate-800 rounded border-l-2 border-amber-500">
+                    <span class="text-slate-400">[18:00 PM]</span> <strong>Cloudflare Health Check:</strong> Edge Ping Verification
+                </div>
+            </div>
+        </div>
+        <div class="node-card p-4 rounded-lg">
+            <h2 class="text-md font-semibold mb-3 text-slate-300">🖥️ Real-time System Logs</h2>
+            <pre id="system-logs" class="bg-black p-3 rounded text-xs text-green-400 h-32 overflow-y-auto font-mono">[LOG] Dashboard UI Initialized successfully...
+[LOG] Connecting to Local Engine at 127.0.0.1:2026...</pre>
+        </div>
+    </section>
+
+    <script>
+        // Data structure for 11 AI Generals
+        const generals = [
+            { id: 1, name: "ขุนพล 1 (Kaewta Monitor)", role: "AI Gateway Guard", port: 8001 },
+            { id: 2, name: "ขุนพล 2 (Jod Dispatcher)", role: "Task Distribution", port: 8002 },
+            { id: 3, name: "ขุนพล 3 (Gripen Lead)", role: "Squadron Launcher", port: 8003 },
+            { id: 4, name: "ขุนพล 4 (Code Sanitizer)", role: "5S Memory Clean", port: 8004 },
+            { id: 5, name: "ขุนพล 5 (Config Sync)", role: ".env & Master Sync", port: 8005 },
+            { id: 6, name: "ขุนพล 6 (Edge Relay)", role: "Cloudflare Bridge", port: 8006 },
+            { id: 7, name: "ขุนพล 7 (Event Trigger)", role: "Calendar Scheduler", port: 8007 },
+            { id: 8, name: "ขุนพล 8 (Metrics Collector)", role: "System Telemetry", port: 8008 },
+            { id: 9, name: "ขุนพล 9 (Security HMAC)", role: "Token Validator", port: 8009 },
+            { id: 10, name: "ขุนพล 10 (Project Linker)", role: "5 Project Router", port: 8010 },
+            { id: 11, name: "ขุนพล 11 (Audit Logger)", role: "Archive & Logs", port: 8011 }
+        ];
+
+        // Render Generals Grid
+        const grid = document.getElementById('generals-grid');
+        generals.forEach(g => {
+            grid.innerHTML += `
+                <div class="bg-slate-800 p-3 rounded border border-slate-700">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-xs text-orange-400">${g.name}</span>
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    </div>
+                    <div class="text-[10px] text-slate-400">${g.role}</div>
+                    <div class="text-[10px] text-slate-500 mt-1">Port: ${g.port}</div>
+                </div>
+            `;
+        });
+
+        // Fetch Metrics from Go Server
+        async function updateMetrics() {
+            try {
+                const res = await fetch('http://127.0.0.1:2026/health');
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('queue-len').innerText = data.queue_length || 0;
+                }
+            } catch (e) {
+                // Engine not started yet
+            }
+        }
+        setInterval(updateMetrics, 3000);
+    </script>
+</body>
+</html>
+  
