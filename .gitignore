@@ -1,15 +1,16 @@
-# Security & Credentials
-.env
-*.pem
-*.key
-SECURITY_SECRET
-thitnuea_knowledge.db
-
-# Executables / Binaries
-thn_master
+# Binaries
 *.exe
+*.test
 *.out
-
-# Logs
-*.log
-tunnel.log
+# Database
+*.db
+# Env/Config
+.env
+# Project Folders
+bin/
+pkg/
+temp/
+.DS_Store
+assets/
+node_modules/
+.git_backup/

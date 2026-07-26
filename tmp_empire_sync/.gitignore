@@ -1,0 +1,16 @@
+# Binaries
+*.exe
+*.test
+*.out
+# Database
+*.db
+# Env/Config
+.env
+# Project Folders
+bin/
+pkg/
+temp/
+.DS_Store
+assets/
+node_modules/
+.git_backup/

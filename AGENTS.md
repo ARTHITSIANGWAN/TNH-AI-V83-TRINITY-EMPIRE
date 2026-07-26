@@ -1,28 +1,19 @@
-# AGENTS.md | ThitNueaHub Master AI Lab (V83)
+# TNH_AI_Master_Template - Agent Rules (Refined V84.2)
 
-## 1. System Identity & Mission
-* **Scope:** ThitNueaHub Master AI Lab
-* **Version:** V83 Trinity Empire
-* **Goal:** High-performance, Zero-Garbage AI Orchestration at Edge (Cloudflare).
-* **Core Principle:** "Truth is Speed. Less Garbage, More Logic."
+### 1. System Identity
+* Scope: ThitNueaHub Master AI Lab
+* Version: V84.2 (Target: Cloudflare Workers)
+* Environment: Android/Termux (arm64)
 
-## 2. Infrastructure & Deployment Protocol
-* **Deployment Policy:** * STRICTLY PROHIBIT direct `wrangler deploy` in local environment.
-    * MANDATORY: Utilize `./scripts/deploy_tnh.sh` or trigger via CI/CD (GitHub Actions).
-* **Identity Management:**
-    * Refer to `./internal/guardians/` for role-based execution (e.g., `l8_guardian`, `l2_scribe`).
-    * All operations must be signed by HMAC as per `Logic Helmet` protocol.
+### 2. Infrastructure Constraints
+* Deployment: Prohibit direct `wrangler deploy` via Termux. (ป้องกันช่องโหว่ Compile ข้ามแพลตฟอร์มผิดพลาดบน arm64 LE ตามหลักฐาน `17617.jpg`)
+* Pipeline: Utilize `./scripts/deploy_tnh.sh` or `git push` (GitHub Action trigger) only.
+* Identity Management: Reference `./internal/guardians/` for role-based execution (e.g., L2_scribe).
 
-## 3. Review Protocol (The Zero-Garbage Standard)
-* **Technical Precision:** Omit conversational fillers. Focus on output quality and latency.
-* **Code Hygiene:**
-    * **Go Structures:** Validate `./cmd/` against Cloudflare D1/KV/AI bindings.
-    * **Cleanup:** Zero tolerance for unused variables, unused imports, or zombie Goroutines.
-    * **Configuration:** No hardcoded credentials. All environment-specific values must reside in `./.env` (Root dir).
-* **Performance:** Target < 1ms latency for internal dispatching.
-
-## 4. Execution Rules
-1. **Task Intake First:** Every instruction must undergo Intake/Queue/Priority validation.
-2. **Context Integrity:** Use `wrangler.toml` for resource bindings; never bypass bindings to touch DB directly.
-3. **Fail-Safe:** If an operation fails, revert to the last known stable state in `TNH-AI-V83-TRINITY-EMPIRE` branch.
-
+### 3. Review Protocol (Zero-Garbage)
+* Technical Precision: Strictly omit conversational fillers.
+* Code Hygiene:
+  * Validate `./cmd/` Go structures against Cloudflare bindings.
+  * Eliminate unused variables/imports.
+  * Enforce environment-specific configurations (non-hardcoded credentials).
+  * 
