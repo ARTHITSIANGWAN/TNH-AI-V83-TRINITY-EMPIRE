@@ -1,7 +1,16 @@
 # 🛡️ ThitNueaHub Admin
-**The Command Center of TNH AI Orchestra** | Official Secure Multi-Agent Control System
 
-> *"Zero-Knowledge. Dark-Relay. Absolute Sovereignty."* — ARTHIT | THE SILENT CODE
+**The Command Center of TNH AI Orchestra** | *Official Secure Multi-Agent Control System*
+
+> *"Zero-Knowledge. Dark-Relay. Absolute Sovereignty."*  
+> — **ARTHIT | THE SILENT CODE**
+
+---
+
+[![Go Version](https://img.shields.io/badge/Go-1.22%2B-00ADD8?style=flat&logo=go)](https://go.dev/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Architecture](https://img.shields.io/badge/Architecture-Dark--Relay-red)](https://github.com/ARTHITSIANGWAN/thitnueahub-admin)
+[![Security Policy](https://img.shields.io/badge/Security-Zero--Knowledge-success)](SECURITY.md)
 
 ---
 
