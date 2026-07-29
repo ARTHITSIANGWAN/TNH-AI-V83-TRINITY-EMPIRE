@@ -1,100 +1,35 @@
-package main
+from flask import Flask, request, jsonify
+import datetime
 
-import (
-	"bytes"
-	"crypto/hmac"
-	"crypto/sha256"
-	"encoding/hex"
-	"encoding/json"
-	"fmt"
-	"log"
-	"net/http"
-	"os"
-	"time"
+app = Flask(__name__)
 
-	"github.com/gofiber/fiber/v2"
-)
+@app.route('/process', methods=['POST'])
+def process_task():
+    data = request.json
+    if not data:
+        return jsonify({"status": "error", "message": "No data received"}), 400
 
-// AIDispatch โครงสร้างภาษากลางตรงตามสเปก ThitNueaHub A2A Protocol
-type AIDispatch struct {
-	Sender    string                 `json:"sender"`
-	Action    string                 `json:"action"`
-	Payload   map[string]interface{} `json:"payload"`
-	Timestamp string                 `json:"timestamp"`
-	Signature string                 `json:"signature"`
-}
+    command_id = data.get("command_id")
+    sender = data.get("sender")
+    action = data.get("action")
+    payload = data.get("payload", {})
 
-var secretKey = []byte(os.Getenv("HMAC_SECRET_KEY"))
+    print(f"📩 [Kaewta Agent] Received Command ID: {command_id} from {sender}")
+    print(f"🎬 Action: {action} | Payload: {payload}")
 
-func init() {
-	if len(secretKey) == 0 {
-		// ดึงจาก Secret ปลอดภัย
-		secretKey = []byte("ThitNueaHub-Sovereign-Secret-2026")
-	}
-}
+    # การประมวลผลฝั่ง Machine Learning / Analysis
+    project_name = payload.get("project", "Unknown")
+    analysis_result = f"Analysis for {project_name} completed successfully."
 
-// GenerateHMAC คำนวณ Signature ป้องกันแฮกเกอร์แอบปลอม Payload
-func GenerateHMAC(data string) string {
-	h := hmac.New(sha256.New, secretKey)
-	h.Write([]byte(data))
-	return hex.EncodeToString(h.Sum(nil))
-}
+    return jsonify({
+        "status": "completed",
+        "command_id": command_id,
+        "processed_by": "Kaewta-Supervisor-Python",
+        "result": analysis_result,
+        "timestamp": datetime.datetime.now().isoformat()
+    })
 
-// ForwardToKaewtaPython ยิงข้อมูล IPC ไปหา Python Supervisor (kaewta_supervisor.py)
-func ForwardToKaewtaPython(action string, payloadData map[string]interface{}) {
-	nowStr := time.Now().Format(time.RFC3339)
-	sig := GenerateHMAC(fmt.Sprintf("%s:%s", action, nowStr))
-
-	dispatch := AIDispatch{
-		Sender:    "ThitNuea-Core-Go",
-		Action:    action,
-		Payload:   payloadData,
-		Timestamp: nowStr,
-		Signature: sig,
-	}
-
-	jsonData, err := json.Marshal(dispatch)
-	if err != nil {
-		log.Printf("❌ JSON Marshal Error: %v", err)
-		return
-	}
-
-	// ยิงหา Python Agent ฝั่ง Localhost เท่านั้น (Port 5000)
-	targetURL := "http://127.0.0.1:5000/process"
-	resp, err := http.Post(targetURL, "application/json", bytes.NewBuffer(jsonData))
-	if err != nil {
-		log.Printf("❌ ไม่สามารถเชื่อมต่อ Kaewta Python Agent: %v", err)
-		return
-	}
-	defer resp.Body.Close()
-
-	log.Printf("✅ [Go Core -> Kaewta] ส่งคำสั่ง %s สำเร็จ! Status: %s", action, resp.Status)
-}
-
-func main() {
-	app := fiber.New(fiber.Config{
-		ServerHeader: "ThitNueaHub-CoreEngine",
-	})
-
-	// Endpoint รับงาน A2A Dispatch
-	app.Post("/api/v1/dispatch", func(c *fiber.Ctx) error {
-		var req map[string]interface{}
-		if err := c.BodyParser(&req); err != nil {
-			return c.Status(400).JSON(fiber.Map{"error": "Invalid Payload"})
-		}
-
-		action, _ := req["action"].(string)
-		payload, _ := req["payload"].(map[string]interface{})
-
-		// เรียก Goroutine เบาๆ รันแบบ Async ไม่กิน RAM มือถือ
-		go ForwardToKaewtaPython(action, payload)
-
-		return c.JSON(fiber.Map{
-			"status": "DISPATCHED",
-			"action": action,
-		})
-	})
-
-	log.Println("🚀 ThitNueaHub Dispatcher Active on Localhost:8080...")
-	log.Fatal(app.Listen("127.0.0.1:8080")) // 🛡️ Bind แค่ Localhost กันแฮกเกอร์นอกบ้าน
-}
+if __name__ == '__main__':
+    print("✨ Kaewta Python Agent active on http://127.0.0.1:5000...")
+    app.run(host='127.0.0.1', port=5000)
+  
