@@ -1,5 +1,3 @@
-#!/bin/bash
-
 # ==============================================================================
 # Project: thitnueahub-admin
 # File:    scripts/verify_step1_and_step2.sh
