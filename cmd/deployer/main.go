@@ -13,7 +13,7 @@ type MessageFilter interface {
 	IsValid(input string) bool
 }
 
-// 🏛️ SecureGate คือ Guard Core หลักของระบบ ThitNueaHub
+// 🏛️ SecureGate คือ Guard Core หลักของระบบ thitnueahub
 type SecureGate struct {
 	SecretPhrase string
 	DangerWords  []string
