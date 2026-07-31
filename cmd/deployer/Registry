@@ -5,7 +5,7 @@ import (
 	"log"
 	"os"
 	"path/filepath"
-	"Thitnueahub-Admin/pkg/registry"
+	"thitnueahub-admin/pkg/registry"
 )
 
 func main() {
