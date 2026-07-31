@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # ==============================================================================
-# Project: ThitNueaHub | Premium 2000% Automation Deployment
+# Project: thithueahub | Premium 2000% Automation Deployment
 # Core Context: Low Cost, High Intelligence (Zero-Garbage Mode)
 # Authenticated System: narm-ing-agent (project-6e34f0b2)
 # Dedicated To: Boss Art (Arthit)
