@@ -22,24 +22,24 @@ func main() {
 
 	// เปิดใช้งาน Fiber Engine ความเร็วสูง
 	app := fiber.New(fiber.Config{
-		AppName: "thitnueahub-admin",
+		AppName: "ThitNueaHub-Admin",
 	})
 
 	// Endpoint ตรวจสอบสถานะสุขภาพของระบบเลเยอร์ 11
 	app.Get("/health", func(c *fiber.Ctx) error {
 		manifest := SystemManifest{
-			ProjectName: "thitnueahub-admin",
-			FolderPath:  "/workspaces/thitnueahub-admin",
+			ProjectName: "ThitNueaHub-Admin",
+			FolderPath:  "/workspaces/ThitNueaHub-Admin",
 			Layer:       11,
 			Status:      "operational_zero_garbage_100_percent",
 			Timestamp:   time.Now(),
 		}
-		logger.Info("thitnueahub-admin health check passed", slog.String("project", manifest.ProjectName))
+		logger.Info("ThitNueaHub-Admin health check passed", slog.String("project", manifest.ProjectName))
 		return c.JSON(manifest)
 	})
 
 	// สั่งรันเซิร์ฟเวอร์ที่พอร์ต 8080
-	logger.Info("starting thitnueahub-admin core engine on port 8080...")
+	logger.Info("starting ThitNueaHub-Admin core engine on port 8080...")
 	if err := app.Listen(":8080"); err != nil {
 		logger.Error("server startup failed", slog.String("error", err.Error()))
 	}
