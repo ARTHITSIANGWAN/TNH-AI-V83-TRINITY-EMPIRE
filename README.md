@@ -1,4 +1,4 @@
-# 🛡️ ThitNueaHub Admin
+# 🛡️ TNH-AI-V83-TRINITY-EMPIRE
 
 **The Command Center of TNH AI Orchestra** | *Official Secure Multi-Agent Control System*
 
