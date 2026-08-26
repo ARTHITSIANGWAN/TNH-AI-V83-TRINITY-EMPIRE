@@ -1,35 +1,64 @@
-from flask import Flask, request, jsonify
-import datetime
+package main
 
-app = Flask(__name__)
+import (
+	"fmt"
+	"log"
+	"time"
 
-@app.route('/process', methods=['POST'])
-def process_task():
-    data = request.json
-    if not data:
-        return jsonify({"status": "error", "message": "No data received"}), 400
+	"github.com/gofiber/fiber/v2"
+)
 
-    command_id = data.get("command_id")
-    sender = data.get("sender")
-    action = data.get("action")
-    payload = data.get("payload", {})
+// Structural Scaffolding: โครงสร้าง Payload รับข้อมูล
+type CommandRequest struct {
+	CommandID string                 `json:"command_id"`
+	Sender    string                 `json:"sender"`
+	Action    string                 `json:"action"`
+	Payload   map[string]interface{} `json:"payload"`
+}
 
-    print(f"📩 [Kaewta Agent] Received Command ID: {command_id} from {sender}")
-    print(f"🎬 Action: {action} | Payload: {payload}")
+func main() {
+	// สร้าง Fiber App แบบ Zero-Garbage / Multi-Core Optimization
+	app := fiber.New(fiber.Config{
+		DisableStartupMessage: true,
+		ServerHeader:          "TNH-AI Engine",
+	})
 
-    # การประมวลผลฝั่ง Machine Learning / Analysis
-    project_name = payload.get("project", "Unknown")
-    analysis_result = f"Analysis for {project_name} completed successfully."
+	// Endpoint: POST /process ( Port 8080 )
+	app.Post("/process", func(c *fiber.Ctx) error {
+		var req CommandRequest
 
-    return jsonify({
-        "status": "completed",
-        "command_id": command_id,
-        "processed_by": "Kaewta-Supervisor-Python",
-        "result": analysis_result,
-        "timestamp": datetime.datetime.now().isoformat()
-    })
+		// Parse JSON Payload
+		if err := c.BodyParser(&req); err != nil {
+			return c.Status(fiber.StatusBadRequest).JSON(fiber.Map{
+				"status":  "error",
+				"message": "No data received or invalid JSON format",
+			})
+		}
 
-if __name__ == '__main__':
-    print("✨ Kaewta Python Agent active on http://127.0.0.1:5000...")
-    app.run(host='127.0.0.1', port=5000)
-  
+		// Logging การรับคำสั่งแบบ Kaewta Supervisor
+		log.Printf("📩 [Kaewta Go Agent] Received Command ID: %s from %s", req.CommandID, req.Sender)
+		log.Printf("🎬 Action: %s | Payload: %v", req.Action, req.Payload)
+
+		// ดึงค่า Project Name จาก Payload Map
+		projectName := "Unknown"
+		if val, exists := req.Payload["project"]; exists {
+			projectName = fmt.Sprintf("%v", val)
+		}
+
+		analysisResult := fmt.Sprintf("Analysis for %s completed successfully.", projectName)
+
+		// คืนค่า JSON Response ทันที
+		return c.JSON(fiber.Map{
+			"status":       "completed",
+			"command_id":   req.CommandID,
+			"processed_by": "Kaewta-Supervisor-GoCore",
+			"result":       analysisResult,
+			"timestamp":    time.Now().Format(time.RFC3339),
+		})
+	})
+
+	// เปิดฟังพอร์ต 8080 (Multi-Core Execution)
+	port := ":8080"
+	fmt.Printf("✨ Kaewta Go Agent active on http://127.0.0.1%s (Multi-Core Ready)\n", port)
+	log.Fatal(app.Listen(port))
+}
