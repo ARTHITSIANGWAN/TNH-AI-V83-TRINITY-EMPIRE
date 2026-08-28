@@ -1,16 +1,19 @@
-# Binaries
-*.exe
-*.test
-*.out
-# Database
-*.db
-# Env/Config
+# Ignore Environment & Secrets
 .env
-# Project Folders
-bin/
-pkg/
-temp/
-.DS_Store
-assets/
-node_modules/
-.git_backup/
+*.env
+
+# Ignore Non-Go / Legacy Agent Files
+*.ml
+*.py
+*.ts
+*.html
+summary-bot.js
+
+# Ignore Temp & Log files
+tmp_empire_sync/
+audit_logs/
+
+# Go Build Output
+/bin/
+*.exe
+
