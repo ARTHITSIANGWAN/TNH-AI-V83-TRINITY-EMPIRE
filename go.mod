@@ -4,7 +4,7 @@ go 1.26.3
 
 require (
 	cloud.google.com/go/firestore v1.25.0
-	github.com/gofiber/fiber/v2 v2.52.14
+	github.com/gofiber/fiber/v2 v2.52.15
 	google.golang.org/api v0.297.0
 )
 
