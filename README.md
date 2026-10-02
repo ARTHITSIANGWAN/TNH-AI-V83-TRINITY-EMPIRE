@@ -3,7 +3,7 @@
 **The Command Center of TNH AI Orchestra** | *Official Secure Multi-Agent Control System*
 
 > *"Zero-Knowledge. Dark-Relay. Absolute Sovereignty."*  
-> — **ARTHIT | THE SILENT CODE**
+> — **ARTHITSIANGWAN | THE SILENT CODE**
 
 ---
 
@@ -415,7 +415,7 @@ Special thanks to:
 
 <div align="center">
 
-**Made with ❤️ by ARTHIT | ThitNueaHub**
+**Made with ❤️ by ARTHITSIANGWAN | THITNUEAHUB-ADMIN**
 
 *"Happiness is the Foundation. Freedom is the Ultimate Goal."*
 
