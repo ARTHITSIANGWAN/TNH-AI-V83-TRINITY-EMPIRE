@@ -32,30 +32,14 @@ MIT License © 2026 ThitNueaHub (Arthit Siangwan)
 
 ## 🏗️ System Topology
 
-```text
-┌───────────────────────────────────────────────────────────────┐
-│              THITNUEAHUB | TNH-AI ORCHESTRA (V83)             │
-├───────────────────────────────────────────────────────────────┤
-│                                                               │
-│   [ Client / Edge Trigger ]                                   │
-│               │                                               │
-│               ▼  (HTTPS + HMAC-SHA256 Signature)              │
-│   ┌───────────────────────────────────────────────────────┐   │
-│   │           Pure Go + Fiber API Gateway (:2026)         │   │
-│   └───────────────────────────┬───────────────────────────┘   │
-│                               │                               │
-│          ┌────────────────────┼────────────────────┐          │
-│          ▼                    ▼                    ▼          │
-│   ┌─────────────┐      ┌─────────────┐      ┌─────────────┐   │
-│   │ Orchestrator│      │  Security   │      │   Media &   │   │
-│   │   Engine    │      │    Guard    │      │ Edge Worker │   │
-│   └──────┬──────┘      └──────┬──────┘      └──────┬──────┘   │
-│          └────────────────────┼────────────────────┘          │
-│                               ▼                               │
-│                  ┌─────────────────────────┐                  │
-│                  │   SQLite (WAL Mode) &   │                  │
-│                  │   Cloudflare Edge / R2  │                  │
-│                  └─────────────────────────┘                  │
-│                                                               │
-└───────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+    Client["📱 Client / Edge Trigger"] -->|HTTPS + HMAC-SHA256| Gateway["⚡ Pure Go + Fiber Gateway (:2026)"]
+    Gateway --> Orch["🧠 Orchestrator Engine"]
+    Gateway --> Guard["🛡️ Security Guard"]
+    Gateway --> Worker["🎬 Media & Edge Worker"]
+    Orch --> Store[("🗄️ SQLite WAL & Cloudflare Edge / R2")]
+    Guard --> Store
+    Worker --> Store
+```
 
