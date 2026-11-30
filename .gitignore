@@ -1,24 +1,73 @@
-# Ignore Environment & Secrets
+# Project Name: TNH-AI-V83-TRINITY-EMPIRE
+# Folder Path: /
+# File Name: .gitignore
+# MIT License © 2026 ThitNueaHub (Arthit Siangwan)
+
+# --- 1. Environment, Secrets & Cloud Config ---
 .env
-*.env
+.env.*
+!.env.example
+*.secret
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+secrets/
+wrangler.toml
+.wrangler/
+.dev.vars
 
-# Ignore Non-Go / Legacy Agent Files
-*.ml
-*.py
-*.ts
-*.html
-summary-bot.js
-
-# Ignore Temp & Log files
-tmp_empire_sync/
-audit_logs/
-
-# Go Build Output
-/bin/
-*.exe
-
-.env
+# --- 2. Database & Runtime Logs ---
 *.db
 *.db-wal
 *.db-shm
+*.sqlite
+*.sqlite3
 *.log
+tunnel.log
+tnh_reports.*
+audit_logs/
+
+# --- 3. Media, Archives & Local Artifacts ---
+*.mp3
+*.wav
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.zip
+*.tar
+*.tar.gz
+*.bak
+*.tmp
+
+# --- 4. Go Build, Cache & Dependencies ---
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+*.coverprofile
+profile.cov
+dist/
+build/
+bin/
+vendor/
+go.work
+go.work.sum
+
+# --- 5. OS, Termux & Editor Files ---
+.DS_Store
+Thumbs.db
+ehthumbs.db
+.vscode/
+.idea/
+*.project
+.classpath
+.settings/
