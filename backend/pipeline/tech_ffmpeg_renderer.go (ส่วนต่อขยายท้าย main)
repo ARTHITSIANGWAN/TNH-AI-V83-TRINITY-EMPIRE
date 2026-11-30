@@ -1,0 +1,27 @@
+// Project Name: TNH-AI-V83-TRINITY-EMPIRE
+// Folder Path: /backend/pipeline/
+// File Name: tech_ffmpeg_renderer.go (ส่วนต่อขยายท้าย main)
+
+	// หลังจาก RunTechFFmpegPipeline(job) ผ่านแล้ว:
+	renderedFile := filepath.Join(job.OutputDir, fmt.Sprintf("%s_9x16_shorts.mp4", job.JobID))
+	secretsDir := filepath.Join(homeDir, ".tnh_secrets")
+
+	uploadCfg := TechUploadConfig{
+		VideoPath:       renderedFile,
+		Title:           "อย่าให้ AI คิดเอง! เทคนิคสั่ง AI แบบ Fail-Closed #tnhAi #thitnueahub",
+		Description:     "ระบบควบคุม AI ไม่ให้เดาคำตอบด้วยกฎ Zero-Garbage และ Pure Go\n\n#tnhAi #thitnueahub #Golang #Termux #DevOps",
+		Tags:            []string{"tnh_ai", "ThitNueaHub", "Golang", "Termux", "DevOps", "Fail-Closed"},
+		PublishAtISO:    "", // ใส่เวลา เช่น "2026-11-15T20:00:00+07:00" หากต้องการตั้งเวลาโพสต์อัตโนมัติ
+		ClientSecretRef: filepath.Join(secretsDir, "youtube_client_secret.json"),
+		TokenCacheRef:   filepath.Join(secretsDir, "youtube_tech_token.json"),
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
+	defer cancel()
+
+	videoID, err := UploadTechVideoToYouTube(ctx, uploadCfg)
+	if err != nil {
+		fmt.Printf("[HALT - UPLOAD ERROR] %v\n", err)
+		os.Exit(1)
+	}
+	fmt.Printf("🎉 [PUBLISHED TO PRIVATE] อัปโหลดสำเร็จ! Video ID: %s\n", videoID)

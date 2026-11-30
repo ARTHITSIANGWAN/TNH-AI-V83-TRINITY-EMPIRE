@@ -1,0 +1,21 @@
+# ==============================================================================
+# Dependabot Configuration for THITNUEAHUB-CORE-DATA-ENGINE
+# วัตถุประสงค์: ตั้งค่าการอัปเดตอัตโนมัติสำหรับ Go Modules และ Node.js (npm)
+# ==============================================================================
+
+version: 2
+updates:
+  # 1. สำหรับจัดการแพ็กเกจภาษา Go (Go Modules)
+  - package-ecosystem: "gomod"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+
+  # 2. สำหรับจัดการแพ็กเกจ JavaScript / TypeScript (Node.js)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    

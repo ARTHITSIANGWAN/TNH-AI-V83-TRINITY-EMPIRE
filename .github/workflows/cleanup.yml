@@ -1,0 +1,37 @@
+# Project Name: TNH-AI-MASTER-TEMPLATE
+# Folder Path: /.github/workflows/
+# File Name: cleanup.yml
+
+name: THITNUEAHUB-ADMIN
+
+on: [workflow_dispatch]
+
+permissions:
+  contents: write
+
+jobs:
+  jod_cleaner_task:
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Step 1: Checkout 11-General Core"
+        uses: actions/checkout@v4
+
+      - name: "Step 2: Clean and Organize Assets"
+        run: |
+          echo "Cleaning temporary assets..."
+          mkdir -p assets/rainbow/
+          if [ -d "_site" ]; then rm -rf _site; echo "Removed _site"; fi
+          find . -name "*.tmp" -type f -delete
+
+      - name: "Step 3: Save and Commit Changes"
+        run: |
+          git config --global user.name "TNH-AI-JOD-L5"
+          git config --global user.email "jod@tnh.ai"
+          git add .
+          if ! git diff-index --quiet HEAD --; then
+            git commit -m "L5: Auto clean and organize Assets"
+            git push
+          else
+            echo "Clean repo state, no commit required."
+          fi
+          

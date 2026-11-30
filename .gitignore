@@ -1,0 +1,24 @@
+# Ignore Environment & Secrets
+.env
+*.env
+
+# Ignore Non-Go / Legacy Agent Files
+*.ml
+*.py
+*.ts
+*.html
+summary-bot.js
+
+# Ignore Temp & Log files
+tmp_empire_sync/
+audit_logs/
+
+# Go Build Output
+/bin/
+*.exe
+
+.env
+*.db
+*.db-wal
+*.db-shm
+*.log

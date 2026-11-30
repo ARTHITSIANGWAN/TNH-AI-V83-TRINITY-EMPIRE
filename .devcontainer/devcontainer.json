@@ -1,0 +1,30 @@
+{
+  "name": "ThitNueaHub-Pure-Go-Engine-V83",
+  "image": "mcr.microsoft.com/devcontainers/go:1-1.23",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "ms-azuretools.vscode-docker",
+        "eamodio.gitlens",
+        "esbenp.prettier-vscode"
+      ],
+      "settings": {
+        "go.useLanguageServer": true,
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+      }
+    }
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8080, 8081],
+  "remoteUser": "vscode",
+  "containerEnv": {
+    "TNH_ENGINE_MODE": "Zero-Garbage",
+    "TNH_LATENCY_TARGET": "0.16ms",
+    "GO111MODULE": "on"
+  },
+  "postCreateCommand": "go version && go install github.com/gofiber/cli/fiber@latest && echo 'ThitNueaHub System Ready: ระบบพร้อมรันแบบตึงเปรี๊ยะเจ้า!'"
+}
