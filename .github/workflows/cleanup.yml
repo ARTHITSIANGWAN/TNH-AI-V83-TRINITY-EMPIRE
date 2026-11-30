@@ -1,37 +1,37 @@
-# Project Name: TNH-AI-MASTER-TEMPLATE
+# Project Name: TNH-AI-V83-TRINITY-EMPIRE
 # Folder Path: /.github/workflows/
 # File Name: cleanup.yml
+# MIT License © 2026 ThitNueaHub (Arthit Siangwan)
 
-name: THITNUEAHUB-ADMIN
+name: THITNUEAHUB | TNH-AI ORCHESTRA Cleanup
 
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  jod_cleaner_task:
+  job_cleaner_task:
     runs-on: ubuntu-latest
     steps:
-      - name: "Step 1: Checkout 11-General Core"
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: "Step 2: Clean and Organize Assets"
+      - name: Clean Temporary Artifacts
         run: |
-          echo "Cleaning temporary assets..."
-          mkdir -p assets/rainbow/
-          if [ -d "_site" ]; then rm -rf _site; echo "Removed _site"; fi
+          echo "Cleaning temporary artifacts..."
+          rm -rf _site
           find . -name "*.tmp" -type f -delete
 
-      - name: "Step 3: Save and Commit Changes"
+      - name: Commit and Push Changes if Any
         run: |
-          git config --global user.name "TNH-AI-JOD-L5"
-          git config --global user.email "jod@tnh.ai"
-          git add .
-          if ! git diff-index --quiet HEAD --; then
-            git commit -m "L5: Auto clean and organize Assets"
+          git config --global user.name "ThitNueaHub Admin"
+          git config --global user.email "noreply@thitnueahub.org"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto clean temporary artifacts"
             git push
           else
             echo "Clean repo state, no commit required."
           fi
-          
